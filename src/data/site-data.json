@@ -1,7 +1,7 @@
 {
   "app": "adeebtechlab-video",
   "version": 1,
-  "updatedAt": 1793016000000,
+  "updatedAt": 1796216775229,
   "settings": {
     "companyName": "Adeeb Tech Lab",
     "founderName": "Salman Adeeb",
@@ -25,7 +25,7 @@
       },
       {
         "name": "YouTube",
-        "url": "https://www.youtube.com/AdeebTechnologyLab"
+        "url": "https://www.youtube.com/@AdeebTechnologyLab"
       },
       {
         "name": "Facebook",
@@ -69,33 +69,33 @@
       }
     ],
     "values": [
-      "Creative thinking",
-      "Attention to detail",
-      "Visual storytelling",
-      "Platform-aware editing",
-      "Professional presentation",
-      "Collaborative workflow"
+      "Word-by-word animated subtitles",
+      "Vertical edits for Reels, Shorts and TikTok",
+      "Multi-camera podcast editing",
+      "Urdu and Arabic content",
+      "Premiere Pro and DaVinci Resolve workflow",
+      "Talk directly to the editor on WhatsApp"
     ],
     "faqs": [
       {
         "question": "What types of videos can you edit?",
-        "answer": "Video editing is a confirmed company service. Share your format, footage and goals so we can discuss the right approach for your project."
+        "answer": "YouTube videos, Reels and Shorts, podcasts, tutorials and screen recordings, unboxing and review videos, Islamic recitation videos and promotional films. Not sure your idea fits? Share your footage and goals and we will suggest the right approach."
       },
       {
         "question": "Can you edit YouTube Shorts and Instagram Reels?",
-        "answer": "Tell us your platform, target length and reference style. We will discuss the scope and suitability of a vertical edit with you."
+        "answer": "Yes. We edit vertical videos for YouTube Shorts, Instagram Reels and TikTok, with captions, music and a strong hook in the first seconds. Share your platform, target length and a reference video you like."
       },
       {
         "question": "How can I submit my footage?",
-        "answer": "Start with an inquiry. We can then agree on a suitable file-transfer method. Please do not send private footage through this website form."
+        "answer": "Send us a message first and we will agree on an easy way to share your files, such as a cloud link. Please do not send private footage through this website form."
       },
       {
         "question": "Can I request revisions?",
-        "answer": "Discuss feedback rounds, deliverables and revision expectations when agreeing the project scope. No fixed revision policy is assumed here."
+        "answer": "Yes. Every project includes 2 rounds of revisions. If you need more changes after that, we will agree on them with you before we start."
       },
       {
         "question": "How long does a project take?",
-        "answer": "Timing depends on footage volume, complexity and availability. A schedule can be agreed after reviewing your brief."
+        "answer": "Most Reels and Shorts are ready in 2–3 days, and longer YouTube videos in 5–7 days. Bigger projects get a schedule agreed after we review your brief."
       },
       {
         "question": "How do I request a quotation?",
@@ -105,7 +105,7 @@
     "comparison": {
       "before": "/images/comparison.jpg",
       "after": "/images/comparison.jpg",
-      "label": "Original graphic color study · sample comparison"
+      "label": "Color grading demo"
     }
   },
   "categories": [
@@ -131,7 +131,7 @@
     },
     {
       "id": "cat-ai",
-      "name": "Ai",
+      "name": "AI",
       "order": 5
     },
     {
@@ -148,8 +148,8 @@
   "videos": [
     {
       "id": "a2e44eed-a8c8-4a3e-b427-cedf3f511ea2",
-      "title": "Surah Al Jumuah Ki Tilawat | Jumma Ke Din Sunein, Rizq Mein Barkat Ki Dua Aur Dil Ka Roohani Sukoon!",
-      "description": "this is a Arabic video",
+      "title": "Surah Al Jumuah Ki Tilawat | Jumma Ke Din Sunein, Rizq Mein Barkat Ki Dua Aur Dil Ka Roohani Sukoon",
+      "description": "Friday recitation edited with calm visuals, gentle pacing and clean, balanced audio.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=r10k9t1K-w0",
       "videoType": "youtube",
@@ -164,8 +164,8 @@
     },
     {
       "id": "f8688c79-f124-4852-97f2-ca05eb461945",
-      "title": "Subh Subh Rizq Ka Behtareen Zikr | Ayat e Rizq, Ayatul Kursi, Surah Al Baqarah, Surah Al Fatiha,",
-      "description": "this is a arabic videos",
+      "title": "Subh Subh Rizq Ka Behtareen Zikr | Ayat e Rizq, Ayatul Kursi, Surah Al Baqarah, Surah Al Fatiha",
+      "description": "Morning dhikr compilation edited into one smooth video with steady visuals and a clear audio mix.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=bkRo4CrjhHc",
       "videoType": "youtube",
@@ -181,7 +181,7 @@
     {
       "id": "b46627a6-8486-4035-aca4-5c7a1567130c",
       "title": "Imam Hasan aur Imam Hussain Par Durood | 5 Minute Peaceful Recitation for Dua and Spiritual Comfort",
-      "description": "this is a Arabic videos",
+      "description": "Five-minute durood recitation edited with peaceful visuals and soft, even audio.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=cf-RhtZe-Xk",
       "videoType": "youtube",
@@ -196,8 +196,8 @@
     },
     {
       "id": "be1b2181-0035-4d0b-af52-e02b06c1f805",
-      "title": "Surah Al Baqarah Ka Akhri Ruku | Surah Al Baqarah Last Ruku |Surah Al Baqarah Ki Akhri 3 Ayat e jadu",
-      "description": "this is a Arabic videos",
+      "title": "Surah Al Baqarah Ka Akhri Ruku | Surah Al Baqarah Last Ruku | Surah Al Baqarah Ki Akhri 3 Ayat",
+      "description": "Recitation of the closing verses of Surah Al Baqarah, edited with calm visuals and clear audio.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=78ySaAa35RI",
       "videoType": "youtube",
@@ -212,8 +212,8 @@
     },
     {
       "id": "011f5648-87d3-4a64-b119-88684f7c3649",
-      "title": "Subah Rizq Ka Behtareen Zikr | Best Morning Azkar for Rizq, Barkat, Dua aur Halal Earnings Today Now",
-      "description": "this is a Arabic video",
+      "title": "Subah Rizq Ka Behtareen Zikr | Best Morning Azkar for Rizq, Barkat, Dua aur Halal Earnings",
+      "description": "Morning azkar video with a calm visual flow and clean, balanced recitation audio.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=GuHzyXJZpz0",
       "videoType": "youtube",
@@ -228,8 +228,8 @@
     },
     {
       "id": "7a5e27f1-b7f4-4e28-b8b0-40edbd55e897",
-      "title": "Surah Jummah 1 Bar Zaroor Sunein | Poora Hafta Rizq Mein Barkat Aur Har Dua Qabool Hogi Aaj Zaroor!!",
-      "description": "this is a arabic videos",
+      "title": "Surah Jummah 1 Bar Zaroor Sunein | Poora Hafta Rizq Mein Barkat Aur Har Dua Qabool Hogi",
+      "description": "Surah Jummah recitation edited for peaceful listening, with steady visuals and clear audio.",
       "categoryId": "cat-arabic",
       "videoUrl": "https://www.youtube.com/watch?v=xUtRkfJ-n2Y",
       "videoType": "youtube",
@@ -244,8 +244,8 @@
     },
     {
       "id": "00bc5ea9-9952-42d1-8743-a9c91a72caa4",
-      "title": "How to Create Proper YouTube Channel || Youtube Channel Ksa Bnayan Or Videos Post Ksa Krain",
-      "description": "this is a subtitle video",
+      "title": "How to Create a Proper YouTube Channel || YouTube Channel Ksa Bnayan Or Videos Post Ksa Krain",
+      "description": "Urdu tutorial edited with tight jump cuts and word-by-word animated subtitles that are easy to follow.",
       "categoryId": "cat-subtitle",
       "videoUrl": "https://www.youtube.com/watch?v=yE3K3x77PpE",
       "videoType": "youtube",
@@ -260,8 +260,8 @@
     },
     {
       "id": "f85a7f31-d8bb-4659-8e6e-c3603504013e",
-      "title": "update 6 How To Earn Money From Facebook Videos|| Faceboook Videos sa pasa kasa kamain",
-      "description": "this is a subtitle video",
+      "title": "How to Earn Money from Facebook Videos || Facebook Videos Sa Pasa Kasa Kamain",
+      "description": "Talking-head explainer with clean jump cuts and bold subtitles that highlight key words in color.",
       "categoryId": "cat-subtitle",
       "videoUrl": "https://www.youtube.com/watch?v=dRk5oHgpXRA",
       "videoType": "youtube",
@@ -276,8 +276,8 @@
     },
     {
       "id": "d66777c7-e38d-471f-bf37-d75e57a1e760",
-      "title": "Update 1 About Facebook Jobs Tab || Facebook Walon Na Jobs Ka Tab Delete Kr Dia 😓😥😟",
-      "description": "this is a subtitle video",
+      "title": "Facebook Jobs Tab Removed || Facebook Walon Na Jobs Ka Tab Delete Kr Dia",
+      "description": "Short news update edited with quick cuts and animated subtitles that keep viewers reading along.",
       "categoryId": "cat-subtitle",
       "videoUrl": "https://www.youtube.com/watch?v=DjLc7WhULKo",
       "videoType": "youtube",
@@ -292,8 +292,8 @@
     },
     {
       "id": "cc337ea1-62cf-4187-981d-0d3aa3ba3204",
-      "title": "3 ChatGPT Commands Every Student Must Know! 🤯📚. #explorepage #shorts #viral #ai #students",
-      "description": "thi is ai video",
+      "title": "3 ChatGPT Commands Every Student Must Know",
+      "description": "Vertical short with fast pacing and on-screen visuals, built to hook viewers in the first seconds.",
       "categoryId": "cat-ai",
       "videoUrl": "https://www.youtube.com/watch?v=eYLtXujru9o",
       "videoType": "youtube",
@@ -308,8 +308,8 @@
     },
     {
       "id": "665d96bb-8b85-4487-a302-24de7c9435aa",
-      "title": "Create Professional Designs & Animations with AI #explorepage #shorts #aidesign #ai #viral",
-      "description": "this is a ai video",
+      "title": "Create Professional Designs & Animations with AI",
+      "description": "Short-form AI tutorial with quick cuts and screen demos, edited for Reels and Shorts.",
       "categoryId": "cat-ai",
       "videoUrl": "https://www.youtube.com/watch?v=PVAik1lHK7k",
       "videoType": "youtube",
@@ -324,8 +324,8 @@
     },
     {
       "id": "73c779b3-9c44-427d-ae98-46bc3a292880",
-      "title": "3 Websites Every Student Must Know 🎓🔥#shorts #explorepage #students #fyp #study",
-      "description": "thi is a ai video",
+      "title": "3 Websites Every Student Must Know",
+      "description": "Fast-paced vertical short that walks through each website with clear on-screen visuals.",
       "categoryId": "cat-ai",
       "videoUrl": "https://www.youtube.com/watch?v=g_DAz4CQkqQ",
       "videoType": "youtube",
@@ -340,8 +340,8 @@
     },
     {
       "id": "39b4b77f-6133-4c5f-86f5-c1c0358d5515",
-      "title": "Analyze Any Website’s Traffic with Similarweb 📊Want to know where a website gets its traffic from?",
-      "description": "this is a Ai video",
+      "title": "Analyze Any Website’s Traffic with Similarweb",
+      "description": "Quick Similarweb walkthrough edited into a short, easy-to-follow vertical video.",
       "categoryId": "cat-ai",
       "videoUrl": "https://www.youtube.com/watch?v=wekqRAbwMbg",
       "videoType": "youtube",
@@ -356,8 +356,8 @@
     },
     {
       "id": "6f36bfc1-98a3-4995-b1a6-a753763cc702",
-      "title": "AMD Graphic Card Unboxing 🔥 | Daraz Online Shopping | Budget GPU for Gaming & Editing 2026",
-      "description": "this is a Unboxing & Review videos",
+      "title": "AMD Graphics Card Unboxing | Daraz Online Shopping | Budget GPU for Gaming & Editing 2026",
+      "description": "Product unboxing with close-up b-roll, clean cuts and a bold custom thumbnail.",
       "categoryId": "cat-unboxing-and-review",
       "videoUrl": "https://www.youtube.com/watch?v=5KHpLvik8qU",
       "videoType": "youtube",
@@ -373,7 +373,7 @@
     {
       "id": "3f25de46-2dff-4aad-acc5-ac08de255bf5",
       "title": "HP Z400 Workstation Unboxing in 2026 | Budget Editing PC | 6 RAM Slots | 600W PSU",
-      "description": "this is a Unboxing & Review videos",
+      "description": "Workstation unboxing and review with detailed close-ups and clear, well-paced explanations.",
       "categoryId": "cat-unboxing-and-review",
       "videoUrl": "https://www.youtube.com/watch?v=pZTSsuKhHuU",
       "videoType": "youtube",
@@ -388,8 +388,8 @@
     },
     {
       "id": "902c707d-a3a7-4871-b3c2-7a05c3485581",
-      "title": "How To Connect Hostinger Domain With Versal Project | Complete Guide 2026",
-      "description": "thi is a screen recording  video",
+      "title": "How to Connect a Hostinger Domain with a Vercel Project | Complete Guide 2026",
+      "description": "Step-by-step screen-recording tutorial, trimmed and paced so every setting is easy to follow.",
       "categoryId": "cat-screen-recording",
       "videoUrl": "https://www.youtube.com/watch?v=2Dh-F4s0SJI",
       "videoType": "youtube",
@@ -404,8 +404,8 @@
     },
     {
       "id": "805e8e04-c0bf-442a-b8ce-de25753ea189",
-      "title": "HR 3 Days Online Cold Calling Training | Lead Generation & Client Hunting Skills | Adeeb Technology",
-      "description": "this is a Live Streaming video",
+      "title": "HR 3-Day Online Cold Calling Training | Lead Generation & Client Hunting Skills | Adeeb Technology",
+      "description": "Recorded live training session, edited into a clean replay that is easy to watch.",
       "categoryId": "cat-live-streaming",
       "videoUrl": "https://www.youtube.com/watch?v=0__4BNWSSYk",
       "videoType": "youtube",
@@ -420,8 +420,8 @@
     },
     {
       "id": "4e22d1e6-a74b-4916-a822-c8290b9571ca",
-      "title": "EP15A - Salam-e-Jahan - Matrimony in USA",
-      "description": "pordcast video",
+      "title": "Salam-e-Jahan EP15A | Matrimony in USA",
+      "description": "Podcast episode edited with smooth camera switches, tight pacing and clear dialogue.",
       "categoryId": "cat-podcast",
       "videoUrl": "https://www.youtube.com/watch?v=9YDoeY_8ZHI",
       "videoType": "youtube",
@@ -436,8 +436,8 @@
     },
     {
       "id": "26e7c262-b247-4cfc-9c2d-0196a0aabed0",
-      "title": "EP7 (Part D) Salam-e-Jahan: Gen. Pervez Musharraf",
-      "description": "this is a podcast video",
+      "title": "Salam-e-Jahan EP7 (Part D) | Gen. Pervez Musharraf",
+      "description": "Long-form interview episode edited for steady pacing and clean, consistent audio.",
       "categoryId": "cat-podcast",
       "videoUrl": "https://www.youtube.com/watch?v=1tL0l-cwoCA",
       "videoType": "youtube",
@@ -456,7 +456,7 @@
       "id": "svc-video-editing",
       "name": "Video editing",
       "description": "Purposeful cuts, considered pacing and a clear visual story.",
-      "label": "Confirmed offering",
+      "label": "Core service",
       "icon": "film",
       "image": "/images/videoediting.png",
       "imageAlt": "Video editing workspace",
@@ -465,8 +465,8 @@
     {
       "id": "svc-youtube-and-long-form",
       "name": "YouTube & long-form",
-      "description": "A proposed format: structure, clarity and engaging visual rhythm.",
-      "label": "Discuss your brief",
+      "description": "Clear structure and steady pacing that keep viewers watching.",
+      "label": "Long-form",
       "icon": "monitor-play",
       "image": "/images/youtoube.png",
       "imageAlt": "YouTube and long-form video editing",
@@ -475,8 +475,8 @@
     {
       "id": "svc-reels-and-shorts",
       "name": "Reels & shorts",
-      "description": "A proposed format: focused storytelling for vertical screens.",
-      "label": "Discuss your brief",
+      "description": "Punchy vertical edits that hook viewers in the first seconds.",
+      "label": "Short-form",
       "icon": "smartphone",
       "image": "/images/shortreal.png",
       "imageAlt": "Reels and Shorts video editing",
@@ -485,8 +485,8 @@
     {
       "id": "svc-motion-graphics",
       "name": "Motion graphics",
-      "description": "Explore animated titles, graphic sequences and visual accents.",
-      "label": "Discuss your brief",
+      "description": "Animated titles, lower thirds and eye-catching graphic accents.",
+      "label": "Graphics",
       "icon": "layers",
       "image": "/images/motiongrafic.png",
       "imageAlt": "Motion graphics editing",
@@ -495,8 +495,8 @@
     {
       "id": "svc-color-and-finishing",
       "name": "Color & finishing",
-      "description": "Explore correction, cohesive color and a polished final presentation.",
-      "label": "Discuss your brief",
+      "description": "Color correction and grading for a consistent, polished look.",
+      "label": "Finishing",
       "icon": "palette",
       "image": "/images/colore.png",
       "imageAlt": "Color grading and finishing",
@@ -505,8 +505,8 @@
     {
       "id": "svc-sound-and-synchronization",
       "name": "Sound & synchronization",
-      "description": "Explore balanced audio, music timing and seamless synchronization.",
-      "label": "Discuss your brief",
+      "description": "Clean, balanced audio with music timed precisely to the picture.",
+      "label": "Audio",
       "icon": "audio-lines",
       "image": "/images/sound.png",
       "imageAlt": "Sound editing and synchronization",
@@ -515,8 +515,8 @@
     {
       "id": "svc-promotional-and-cinematic",
       "name": "Promotional & cinematic",
-      "description": "Explore campaign films, trailers and atmospheric storytelling.",
-      "label": "Discuss your brief",
+      "description": "Campaign films, trailers and promos with cinematic storytelling.",
+      "label": "Brand video",
       "icon": "clapperboard",
       "image": "/images/sanimatic.png",
       "imageAlt": "Promotional and cinematic video editing",
@@ -525,8 +525,8 @@
     {
       "id": "svc-podcast-editing",
       "name": "Podcast editing",
-      "description": "Explore multi-camera pacing and a clear listening experience.",
-      "label": "Discuss your brief",
+      "description": "Multi-camera edits with tight pacing and crystal-clear audio.",
+      "label": "Interviews",
       "icon": "mic",
       "image": "/images/pordcast.png",
       "imageAlt": "Podcast editing",
@@ -535,8 +535,8 @@
     {
       "id": "svc-transitions-and-effects",
       "name": "Transitions & effects",
-      "description": "Explore motivated transitions, compositing and green screen work.",
-      "label": "Discuss your brief",
+      "description": "Smooth transitions, compositing and clean green screen work.",
+      "label": "Visual effects",
       "icon": "sparkles",
       "image": "/images/transitions.png",
       "imageAlt": "Video transitions and effects",

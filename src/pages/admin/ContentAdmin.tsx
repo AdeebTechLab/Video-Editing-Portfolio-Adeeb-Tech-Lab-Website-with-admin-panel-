@@ -206,7 +206,7 @@ export default function ContentAdmin() {
                 n={i + 1}
                 buttons={<RowButtons index={i} count={form.values.length} label={`point ${i + 1}`} onMove={(to) => set('values', moveItem(form.values, i, to))} onRemove={() => set('values', form.values.filter((_, k) => k !== i))} />}
               >
-                <input className="input" aria-label={`Point ${i + 1}`} placeholder="Creative thinking" value={v} onChange={(e) => set('values', form.values.map((x, k) => (k === i ? e.target.value : x)))} />
+                <input className="input" aria-label={`Point ${i + 1}`} placeholder="Multi-camera podcast editing" value={v} onChange={(e) => set('values', form.values.map((x, k) => (k === i ? e.target.value : x)))} />
               </NumberedRow>
             ))}
           </ol>

@@ -16,7 +16,7 @@ export function Footer() {
   const map = safeUrl(settings.mapUrl)
 
   return (
-    <footer className="site-footer mt-12 border-t border-line bg-page-deep/60">
+    <footer className="site-footer border-t border-line bg-page-deep/60">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr]">
         <div className="space-y-4">
           <Logo subtitle="Video Editing" />

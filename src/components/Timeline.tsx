@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { SAMPLE_FILMS as films } from '../config/site'
 
-const INSPECTOR = [
-  { label: 'Sequence', value: 58 },
-  { label: 'Color', value: 67 },
-  { label: 'Sound', value: 76 },
-  { label: 'Motion', value: 85 },
+/** The finishing stages of an edit; the one matching the playhead is highlighted as the sequence plays. */
+const STAGES = [
+  { label: 'Sequence', text: 'Story cut and pacing' },
+  { label: 'Color', text: 'Correction and grading' },
+  { label: 'Sound', text: 'Mix and music sync' },
+  { label: 'Motion', text: 'Titles and graphics' },
 ]
 
 /** An editor window that plays through an original sequence, as an artistic look at the editing process. */
@@ -39,6 +40,7 @@ export default function Timeline() {
 
   const frame = films[Math.min(films.length - 1, Math.floor(position / (100 / films.length)))]!
   const seconds = String(Math.floor((position / 100) * 24)).padStart(2, '0')
+  const stage = Math.min(STAGES.length - 1, Math.floor(position / (100 / STAGES.length)))
 
   return (
     <div ref={root} className="overflow-hidden rounded-2xl border border-white/10 bg-[#1a232c] text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
@@ -60,28 +62,30 @@ export default function Timeline() {
         <div className="bg-black/30 p-3 sm:p-4">
           <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
             <img src={frame.thumbnail} alt={`Timeline preview: ${frame.title}`} loading="lazy" className="h-full w-full object-cover" />
-            <span className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 text-[0.7rem] font-semibold">
-              {frame.title}
-              <span className="ml-2 font-normal text-white/60">Original motion sample</span>
-            </span>
           </div>
+          {/* The clip name sits under the picture so it never covers the video's own titles. */}
+          <p className="mt-2.5 flex flex-wrap items-baseline gap-x-2 text-[0.7rem] font-semibold">
+            {frame.title}
+            <span className="font-normal text-white/60">Original motion sample</span>
+          </p>
         </div>
         <div className="hidden bg-[#1a232c] p-5 md:block">
           <p className="text-xs font-semibold text-[#ffa53a]">The finishing touches</p>
-          <ul className="mt-4 space-y-4">
-            {INSPECTOR.map((x) => (
-              <li key={x.label}>
-                <span className="flex justify-between text-[0.7rem] text-white/70">
+          <ul className="mt-4 space-y-2.5">
+            {STAGES.map((x, i) => (
+              <li
+                key={x.label}
+                aria-current={i === stage ? 'step' : undefined}
+                className={`rounded-lg border px-3 py-2.5 transition-colors ${i === stage ? 'border-[#ff8e01]/60 bg-[#ff8e01]/10' : 'border-white/10'}`}
+              >
+                <span className={`flex items-center gap-2 text-[0.75rem] font-semibold ${i === stage ? 'text-white' : 'text-white/70'}`}>
+                  <span className={`size-1.5 rounded-full ${i === stage ? 'bg-[#ff8e01]' : 'bg-white/25'}`} aria-hidden="true" />
                   {x.label}
-                  <span className="font-mono text-white/45">{x.value}%</span>
                 </span>
-                <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <span className="block h-full rounded-full bg-[#ff8e01]" style={{ width: `${x.value}%` }} />
-                </span>
+                <span className="mt-0.5 block pl-3.5 text-[0.68rem] text-white/55">{x.text}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[0.7rem] text-white/45">Artistic process demonstration</p>
         </div>
       </div>
 

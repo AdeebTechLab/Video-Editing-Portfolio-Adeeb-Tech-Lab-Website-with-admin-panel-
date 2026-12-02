@@ -1,6 +1,6 @@
 // The sections of the portfolio home page, in the design of the Adeeb Tech Lab app development portfolio.
 // The content comes from the admin panel (src/data/site-data.json and this browser's changes).
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronsLeftRight, Play } from 'lucide-react'
 import { HERO_WORDS } from '../../config/site'
 import { useContent } from '../../hooks/useContent'
@@ -22,7 +22,7 @@ export function Hero() {
   const wa = useWhatsApp()
 
   const stats = [
-    { k: 'Videos in this portfolio', v: videos.length },
+    { k: 'Videos edited', v: videos.length },
     { k: 'Video categories', v: categories.filter((c) => videos.some((v) => v.categoryId === c.id)).length },
     { k: 'Editing services', v: services.length },
     { k: 'Editing tools', v: tools.length },
@@ -45,10 +45,10 @@ export function Hero() {
             {settings.location ? `, from ${settings.location}` : ''}.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#work" className="btn btn-primary">
+            <SectionLink section="work" className="btn btn-primary">
               See our work
               <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
+            </SectionLink>
             <a href={wa.link()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
               <BrandIcon name="whatsapp" className="size-[18px] text-whatsapp" />
               Message us on WhatsApp
@@ -111,7 +111,7 @@ export function ServicesSection() {
       <div className="container-x">
         <SectionHeading
           title="Video editing services"
-          text="Video editing is our confirmed service. The formats and finishing options below are scopes we shape around your project."
+          text="From Reels and Shorts to long-form YouTube, podcasts and promos, we shape every edit around your story, your audience and your platform."
           aside={
             <SectionLink section="contact" className="btn btn-outline self-start sm:self-auto">
               Discuss your project
@@ -166,7 +166,7 @@ function sourceLabel(video: Video) {
 function VideoCard({ video, category }: { video: Video; category?: Category }) {
   const play = usePlayVideo()
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-200 hover:border-accent/60">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-200 hover:border-accent/60">
       <div className="relative aspect-video overflow-hidden border-b border-line bg-page-deep">
         <HdThumbnail src={video.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         <span className="absolute left-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-accent-text backdrop-blur">{sourceLabel(video)}</span>
@@ -192,9 +192,9 @@ function VideoCard({ video, category }: { video: Video; category?: Category }) {
         </h3>
         {video.description && <p className="line-clamp-2 text-sm text-ink-muted">{video.description}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <p className="text-xs font-semibold text-ink-faint">Play here</p>
+          <p className="text-xs font-semibold text-ink-faint transition-colors group-hover:text-accent-text">Play here</p>
           <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-ink-muted transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <Play className="ml-px size-3.5" fill="currentColor" aria-hidden="true" />
           </span>
         </div>
       </div>
@@ -206,19 +206,30 @@ function VideoCard({ video, category }: { video: Video; category?: Category }) {
 export function WorkSection() {
   const { videos, featuredFirst, categories, categoryById } = useContent()
   const [filter, setFilter] = useState(ALL.id)
+  const [showAll, setShowAll] = useState(false)
   // YouTube videos that were deleted or made private are hidden, so the next video of their category shows instead.
   const unavailable = useUnavailableVideos(videos)
   // Only videos in an existing category are listed; categories without videos are hidden.
   const listed = videos.filter((v) => categoryById.has(v.categoryId) && !unavailable.has(v.id))
   const tabs = [ALL, ...categories.filter((c) => listed.some((v) => v.categoryId === c.id))]
   const current = tabs.some((c) => c.id === filter) ? filter : ALL.id
-  // All shows the latest video of each category; a category shows all its videos, featured first.
+  // All starts with the latest video of each category, then fills the rest of the rows with other videos
+  // (featured first), so no row is left half empty. A category shows all its videos, featured first.
   const latestByCategory = new Map<string, Video>()
   for (const video of listed) {
     if (!latestByCategory.has(video.categoryId)) latestByCategory.set(video.categoryId, video)
   }
+  const onePerCategory = [...latestByCategory.values()]
+  const picked = new Set(onePerCategory)
+  const listedIds = new Set(listed.map((v) => v.id))
+  const allVideos = [...onePerCategory, ...featuredFirst.filter((v) => listedIds.has(v.id) && !picked.has(v))]
+  const allPreview = allVideos.slice(0, Math.max(6, Math.ceil(onePerCategory.length / 3) * 3))
   const shown =
-    current === ALL.id ? [...latestByCategory.values()] : featuredFirst.filter((v) => v.categoryId === current && !unavailable.has(v.id))
+    current === ALL.id
+      ? showAll
+        ? allVideos
+        : allPreview
+      : featuredFirst.filter((v) => v.categoryId === current && !unavailable.has(v.id))
   if (!listed.length) return null
 
   return (
@@ -249,11 +260,21 @@ export function WorkSection() {
         <p className="sr-only" role="status">
           {shown.length} {shown.length === 1 ? 'video' : 'videos'} shown
         </p>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Cards in an unfinished last row are centered rather than leaving empty columns. */}
+        <div className="mt-8 flex flex-wrap justify-center gap-5">
           {shown.map((v) => (
-            <VideoCard key={v.id} video={v} category={categoryById.get(v.categoryId)} />
+            <div key={v.id} className="w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)]">
+              <VideoCard video={v} category={categoryById.get(v.categoryId)} />
+            </div>
           ))}
         </div>
+        {current === ALL.id && !showAll && allVideos.length > allPreview.length && (
+          <div className="mt-8 text-center">
+            <button type="button" className="btn btn-outline" onClick={() => setShowAll(true)}>
+              View all {allVideos.length} videos
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -281,7 +302,7 @@ export function ToolsSection() {
   return (
     <section id="tools" className="scroll-mt-20 py-20 md:py-24">
       <div className="container-x">
-        <SectionHeading title="The tools behind the creativity" text="Professional editing, colour and finishing software, chosen to suit each project." />
+        <SectionHeading title="The tools behind the creativity" text="Professional editing, color and finishing software, chosen to suit each project." />
         {tools.length > 0 && (
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tools.map((t) => (
@@ -322,18 +343,27 @@ export function ProcessSection() {
   return (
     <section id="process" className="scroll-mt-20 py-6 md:py-10">
       <div className="container-x">
-        <SectionHeading title="From raw footage to final video" text="A clear process from the first call to delivery, so you always know what happens next." />
-        <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading title="From raw footage to final video" text="From the first call to final delivery, you always know what happens next." />
+        {/* A timeline: down the page on small screens, one row with a step per column on large screens. */}
+        <ol
+          className="mt-12 grid gap-y-10 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-x-6"
+          style={{ '--steps': Math.min(settings.process.length, 6) } as CSSProperties}
+        >
           {settings.process.map((s, i) => (
-            <li key={i} className="relative flex gap-4">
+            <li key={i} className="relative flex gap-4 lg:flex-col lg:gap-0">
               <span className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border-2 border-accent bg-page text-sm font-extrabold text-accent-text">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="pt-1.5">
+              <div className="pt-1.5 lg:pt-5">
                 <h3 className="font-bold text-ink">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-ink-muted">{s.text}</p>
               </div>
-              {i < settings.process.length - 1 && <span className="absolute left-[21px] top-12 h-[calc(100%-1rem)] w-px bg-line-strong md:hidden" aria-hidden="true" />}
+              {i < settings.process.length - 1 && (
+                <span
+                  className="absolute left-[21px] top-12 h-[calc(100%_-_1rem)] w-px bg-line-strong lg:left-14 lg:-right-3 lg:top-[21px] lg:h-px lg:w-auto"
+                  aria-hidden="true"
+                />
+              )}
             </li>
           ))}
         </ol>
@@ -348,7 +378,7 @@ export function ComparisonSection() {
   const [compare, setCompare] = useState(50)
   const { before, after, label } = settings.comparison
   if (!before || !after) return null
-  // With one picture for both sides, the colour difference is simulated with filters.
+  // With one picture for both sides, the color difference is simulated with filters.
   const simulated = before === after
 
   return (
@@ -356,31 +386,32 @@ export function ComparisonSection() {
       <div className="container-x">
         <SectionHeading title="See the transformation" text="Same composition, a different feeling. Drag the handle to compare." />
         <div className="relative mt-10 aspect-video select-none overflow-hidden rounded-3xl border border-line bg-page-deep focus-within:ring-2 focus-within:ring-accent">
+          {/* Before on the left, after on the right: the after picture fills the frame and the before picture covers it up to the handle. */}
           <img
-            src={before}
-            alt="The original picture with flat, neutral colour"
+            src={after}
+            alt="The same picture after color grading"
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
-            style={simulated ? { filter: 'grayscale(1) brightness(0.7) contrast(0.75)' } : undefined}
+            style={simulated ? { filter: 'saturate(1.2) contrast(1.15)' } : undefined}
           />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}>
             <img
-              src={after}
-              alt="The same picture after colour treatment"
+              src={before}
+              alt="The original picture with flat, neutral color"
               loading="lazy"
               className="h-full w-full object-cover"
-              style={simulated ? { filter: 'saturate(1.2) contrast(1.15)' } : undefined}
+              style={simulated ? { filter: 'grayscale(1) brightness(0.7) contrast(0.75)' } : undefined}
             />
           </div>
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-accent-text backdrop-blur">After</span>
-          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-ink-muted backdrop-blur">Before</span>
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-ink-muted backdrop-blur">Before</span>
+          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-accent-text backdrop-blur">After</span>
           <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90" style={{ left: `${compare}%` }} aria-hidden="true">
             <span className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-on-accent shadow-lg">
               <ChevronsLeftRight className="size-5" />
             </span>
           </div>
           <input
-            aria-label="Compare the picture before and after colour treatment"
+            aria-label="Compare the picture before and after color grading"
             type="range"
             min="0"
             max="100"
@@ -389,9 +420,8 @@ export function ComparisonSection() {
             className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
           />
         </div>
-        <p className="mt-3 text-sm text-ink-faint">
-          {label && `${label}. `}Drag, touch or use the arrow keys.
-          {simulated && ' This demonstrates a colour treatment on an original picture, not an actual client edit.'}
+        <p className="mt-3 text-sm text-ink-muted">
+          {label && `${label}. `}Drag, touch or use the arrow keys to compare.
         </p>
       </div>
     </section>
@@ -400,7 +430,8 @@ export function ComparisonSection() {
 
 /* ---------------- About ---------------- */
 export function AboutSection() {
-  const { settings } = useContent()
+  const { settings, videos, categories } = useContent()
+  const categoryCount = categories.filter((c) => videos.some((v) => v.categoryId === c.id)).length
   const wa = useWhatsApp()
   const [failed, setFailed] = useState(false)
   const name = settings.founderName
@@ -447,12 +478,13 @@ export function AboutSection() {
               <p className="mt-4 text-lg font-semibold text-ink">A sharp eye. A considered cut. A story worth watching.</p>
               <div className="prose-body mt-4 max-w-[65ch] text-ink-muted">
                 <p>
-                  {settings.companyName} offers video editing and graphic design as part of its creative digital work. Led by {name}, our CEO and video editor, this
-                  portfolio brings the focus to moving images and visual storytelling.
+                  Led by {name}, our CEO and video editor, {settings.companyName} turns raw footage into clear, engaging videos for creators, brands and
+                  businesses.
                 </p>
                 <p>
-                  {first}’s official portfolio lists video editing, green screen work and animation experience. Our approach begins with your idea: finding the rhythm,
-                  shaping the narrative and refining the details that make a film feel complete.
+                  {videos.length > 0 &&
+                    `So far we have edited ${videos.length} ${videos.length === 1 ? 'video' : 'videos'} across ${categoryCount} ${categoryCount === 1 ? 'category' : 'categories'}, and our experience also covers green screen work and animation. `}
+                  Every project starts with your idea: we find the rhythm, shape the narrative and refine the details that make a video feel complete.
                 </p>
               </div>
               {settings.values.length > 0 && (

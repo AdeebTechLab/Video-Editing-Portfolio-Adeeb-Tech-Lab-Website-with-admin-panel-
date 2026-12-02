@@ -34,7 +34,7 @@ export interface Service {
   id: string
   name: string
   description: string
-  /** Small label above the title on the card, for example “Discuss your brief”. */
+  /** Small label above the title on the card, for example “Short-form”. */
   label: string
   /** Icon key from src/components/ServiceIcon.tsx */
   icon: string
@@ -49,7 +49,7 @@ export interface Tool {
   id: string
   name: string
   logo: string
-  /** Accent colour for the logo border, for example #9b5cff */
+  /** Accent color for the logo border, for example #9b5cff */
   color: string
   description: string
   order: number

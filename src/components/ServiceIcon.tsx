@@ -26,7 +26,7 @@ export const SERVICE_ICONS: Record<string, { icon: LucideIcon; label: string }> 
   'monitor-play': { icon: MonitorPlay, label: 'Screen (YouTube & long-form)' },
   smartphone: { icon: Smartphone, label: 'Phone (reels & shorts)' },
   layers: { icon: Layers, label: 'Layers (motion graphics)' },
-  palette: { icon: Palette, label: 'Palette (colour & finishing)' },
+  palette: { icon: Palette, label: 'Palette (color & finishing)' },
   'audio-lines': { icon: AudioLines, label: 'Sound waves (audio)' },
   clapperboard: { icon: Clapperboard, label: 'Clapperboard (promotional & cinematic)' },
   mic: { icon: Mic, label: 'Microphone (podcasts)' },

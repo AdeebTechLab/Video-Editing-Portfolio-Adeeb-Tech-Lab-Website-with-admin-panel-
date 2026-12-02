@@ -19,6 +19,9 @@ export function ContactSection() {
   const map = safeUrl(settings.mapUrl)
 
   const set = (k: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  // Names keep letters (any language), spaces, dots, apostrophes and hyphens; phone numbers keep digits, spaces, + ( ) and -.
+  const setName = (e: { target: { value: string } }) => setForm((f) => ({ ...f, name: e.target.value.replace(/[^\p{L}\p{M}\s.'’-]/gu, '') }))
+  const setPhone = (e: { target: { value: string } }) => setForm((f) => ({ ...f, phone: e.target.value.replace(/[^\d\s+()-]/g, '') }))
 
   const compose = () =>
     [
@@ -37,8 +40,17 @@ export function ContactSection() {
 
   const validate = () => {
     const e: Partial<Record<keyof Form, string>> = {}
-    if (!form.name.trim()) e.name = 'Enter your name.'
-    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = 'Enter a valid email address, or leave it empty.'
+    const name = form.name.trim()
+    const phone = form.phone.trim()
+    const email = form.email.trim()
+    if (!name) e.name = 'Enter your name.'
+    else if (!/^\p{L}[\p{L}\p{M}\s.'’-]*$/u.test(name) || name.replace(/[^\p{L}]/gu, '').length < 2) e.name = 'Enter your name using letters only.'
+    if (!phone && !email) e.phone = 'Add a phone number or an email so we can reply.'
+    else if (phone) {
+      const digits = phone.replace(/\D/g, '').length
+      if (!/^\+?[\d\s()-]+$/.test(phone) || digits < 7 || digits > 15) e.phone = 'Enter a valid phone number using digits only, for example +92 300 1234567.'
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Enter a valid email address.'
     if (form.message.trim().length < 10) e.message = 'Tell us a little about your video (at least 10 characters).'
     setErrors(e)
     if (Object.keys(e).length) document.getElementById(`c-${Object.keys(e)[0]}`)?.focus()
@@ -67,7 +79,7 @@ export function ContactSection() {
     ) : null
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-24">
+    <section id="contact" className="scroll-mt-20 pb-16 pt-8 md:pb-20 md:pt-10">
       <div className="container-x">
         <SectionHeading
           title="Let’s create something great"
@@ -81,22 +93,52 @@ export function ContactSection() {
                 <label htmlFor="c-name" className="field-label">
                   Your name
                 </label>
-                <input id="c-name" className="input" value={form.name} onChange={set('name')} autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
+                <input id="c-name" className="input" value={form.name} onChange={setName} autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
                 {err('name')}
               </div>
               <div>
                 <label htmlFor="c-phone" className="field-label">
-                  Phone or WhatsApp <span className="font-normal text-ink-faint">(optional)</span>
+                  Phone or WhatsApp
                 </label>
-                <input id="c-phone" className="input" type="tel" inputMode="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" maxLength={30} />
+                <input
+                  id="c-phone"
+                  className="input"
+                  type="tel"
+                  inputMode="tel"
+                  value={form.phone}
+                  onChange={setPhone}
+                  autoComplete="tel"
+                  maxLength={20}
+                  placeholder="+92 300 1234567"
+                  aria-invalid={!!errors.phone}
+                  aria-describedby={errors.phone ? 'c-phone-err' : 'c-reply-hint'}
+                />
+                {errors.phone ? (
+                  err('phone')
+                ) : (
+                  <p id="c-reply-hint" className="field-hint">
+                    Add a phone number, an email or both, so we can reply.
+                  </p>
+                )}
               </div>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="c-email" className="field-label">
-                  Email <span className="font-normal text-ink-faint">(optional)</span>
+                  Email
                 </label>
-                <input id="c-email" className="input" type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={150} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'c-email-err' : undefined} />
+                <input
+                  id="c-email"
+                  className="input"
+                  type="email"
+                  value={form.email}
+                  onChange={set('email')}
+                  autoComplete="email"
+                  maxLength={150}
+                  placeholder="you@example.com"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'c-email-err' : errors.phone ? 'c-phone-err' : 'c-reply-hint'}
+                />
                 {err('email')}
               </div>
               <div>
@@ -148,7 +190,7 @@ export function ContactSection() {
                 </button>
               )}
             </div>
-            <p className="text-xs text-ink-faint" role="status" aria-live="polite">
+            <p className="text-sm text-ink-muted" role="status" aria-live="polite">
               {sent === 'whatsapp'
                 ? 'WhatsApp opened with your message. Press send in WhatsApp to reach us.'
                 : sent === 'email'

@@ -31,7 +31,7 @@ After signing in, go to **Admin credentials** to change the email and password. 
 | Video projects         | Add, edit, duplicate, delete, publish/draft, feature, reorder, preview and copy video links              |
 | Categories             | The Selected Work filters: add, rename, reorder, delete (videos move to another category)                |
 | Services               | The services list, with icon, label, description and preview picture                                     |
-| Editing tools & skills | Tool cards (logo, colour, description, show/hide, order) and the skills list                             |
+| Editing tools & skills | Tool cards (logo, color, description, show/hide, order) and the skills list                             |
 | Site content           | Company and contact details, logo, founder, social links, process, why us, FAQs, before & after pictures |
 | Publish & backup       | Download the publish file, back up, import or discard browser changes                                    |
 | Admin credentials      | Change the admin email and password for this browser                                                     |
@@ -104,7 +104,7 @@ Most content is edited in the admin panel and stored in `src/data/site-data.json
 
 The five sample films are original, silent abstract motion studies, explicitly labelled **Original sample**, not client projects. Selected Work shows the videos managed in the admin panel. Mark a video as **Original sample** in the editor when it is a demonstration rather than client work; the card and player then say so.
 
-While both sides of the comparison use the **same original graphic**, the website applies two CSS colour treatments to it and says it is a sample illustration. Replace both pictures in **Site content › Before & after** with authentic matching before/after stills, and the filters and the disclosure are removed automatically.
+While both sides of the comparison use the **same original graphic**, the website applies two CSS color treatments to it (grayscale for “Before”, richer color for “After”). Set the caption in **Site content › Before & after** (for example “Color grading demo”). Replace both pictures with authentic matching before/after stills and the filters are removed automatically.
 
 ## Contact behavior
 

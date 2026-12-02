@@ -16,11 +16,15 @@ export default function VideoModal({ video, onClose }: { video: Video; onClose: 
     }
   }, [])
   let embed = ''
+  let watchUrl = ''
   try {
     const u = new URL(video.videoUrl)
     if (video.videoType === 'youtube') {
       const id = youtubeId(video.videoUrl)
-      if (id && /^[\w-]{11}$/.test(id)) embed = `https://www.youtube-nocookie.com/embed/${id}`
+      if (id && /^[\w-]{11}$/.test(id)) {
+        embed = `https://www.youtube-nocookie.com/embed/${id}`
+        watchUrl = `https://www.youtube.com/watch?v=${id}`
+      }
     }
     if (video.videoType === 'vimeo') {
       const id = u.pathname.split('/').filter(Boolean).pop()
@@ -49,7 +53,8 @@ export default function VideoModal({ video, onClose }: { video: Video; onClose: 
             <X className="size-5" />
           </button>
         </div>
-        <div className="mt-4 aspect-video overflow-hidden rounded-xl bg-black">
+        {/* The video is sized to the screen height so the details and the YouTube button below it are always in view. */}
+        <div className="mx-auto mt-4 aspect-video w-full max-w-[max(18rem,calc((100dvh_-_17rem)*16/9))] overflow-hidden rounded-xl bg-black">
           {video.videoType === 'mp4' ? (
             <video
               key={video.id}
@@ -78,23 +83,27 @@ export default function VideoModal({ video, onClose }: { video: Video; onClose: 
             <p className="grid h-full place-items-center p-6 text-center text-sm text-white/70">Invalid video link. Please update the portfolio data.</p>
           )}
         </div>
-        {status && (
-          <p role="status" className="mt-3 text-sm text-ink-faint">
-            {status}
-          </p>
-        )}
-        {(video.description || video.isDemo) && (
-          <p className="mt-3 text-sm text-ink-muted">
-            {video.description}
-            {video.isDemo ? ' This is an original website demonstration, not client work.' : ''}
-          </p>
-        )}
-        {video.videoType === 'youtube' && embed && (
-          <a className="btn btn-outline btn-sm mt-4" href={video.videoUrl} target="_blank" rel="noopener noreferrer">
-            Watch on YouTube
-            <ExternalLink className="size-4" aria-hidden="true" />
-          </a>
-        )}
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div className="min-w-0 space-y-2 text-sm">
+            {status && (
+              <p role="status" className="text-ink-faint">
+                {status}
+              </p>
+            )}
+            {(video.description || video.isDemo) && (
+              <p className="text-ink-muted">
+                {video.description}
+                {video.isDemo ? ' This is an original website demonstration, not client work.' : ''}
+              </p>
+            )}
+          </div>
+          {watchUrl && (
+            <a className="btn btn-outline btn-sm shrink-0 self-start" href={watchUrl} target="_blank" rel="noopener noreferrer">
+              Watch on YouTube
+              <ExternalLink className="size-4" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </dialog>
   )

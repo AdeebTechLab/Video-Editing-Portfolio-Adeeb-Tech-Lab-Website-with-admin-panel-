@@ -2,15 +2,20 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import { NAVIGATION } from '../../config/site'
+import { useActiveSection } from '../../hooks/useActiveSection'
 import { cn } from '../../lib/utils'
 import { ThemeToggle } from '../ThemeToggle'
 import { SectionLink } from '../ui'
 import { Logo } from './Logo'
 
+const SECTIONS = NAVIGATION.map((item) => item.section)
+
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  // The menu item of the section on screen is highlighted.
+  const active = useActiveSection(SECTIONS, location.pathname)
 
   useEffect(() => {
     setOpen(false)
@@ -53,7 +58,17 @@ export function Header() {
         <Logo subtitle="Video Editing" />
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {NAVIGATION.map((item) => (
-            <SectionLink key={item.section} section={item.section} className="rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink">
+            <SectionLink
+              key={item.section}
+              section={item.section}
+              active={active === item.section}
+              className={cn(
+                'relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                active === item.section
+                  ? 'text-accent-text after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent'
+                  : 'text-ink-muted hover:text-ink',
+              )}
+            >
               {item.label}
             </SectionLink>
           ))}
@@ -80,7 +95,14 @@ export function Header() {
           <ul className="container-x grid py-3 sm:grid-cols-2 sm:gap-x-6">
             {NAVIGATION.map((item) => (
               <li key={item.section}>
-                <SectionLink section={item.section} className="flex min-h-12 items-center rounded-lg px-2 text-base font-semibold text-ink hover:text-accent-text">
+                <SectionLink
+                  section={item.section}
+                  active={active === item.section}
+                  className={cn(
+                    'flex min-h-12 items-center rounded-lg px-2 text-base font-semibold hover:text-accent-text',
+                    active === item.section ? 'bg-accent-soft text-accent-text' : 'text-ink',
+                  )}
+                >
                   {item.label}
                 </SectionLink>
               </li>

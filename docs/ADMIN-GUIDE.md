@@ -46,11 +46,11 @@ Under **All Projects**, the website shows the first video of each category in th
 
 ## Services
 
-**Services** lists the editing services in the Services section. Each has a name, a small label (for example “Discuss your brief”), a short description, an icon and a preview picture (about 3:2). Use the arrows to change the order.
+**Services** lists the editing services in the Services section. Each has a name, a small label (for example “Short-form”), a short description, an icon and a preview picture (about 3:2). Use the arrows to change the order.
 
 ## Editing tools & skills
 
-**Editing tools & skills** controls “The tools behind the creativity”: the software cards (logo, accent colour, description, shown or hidden) and the skills list under them. Select **Save skills** after changing the skills.
+**Editing tools & skills** controls “The tools behind the creativity”: the software cards (logo, accent color, description, shown or hidden) and the skills list under them. Select **Save skills** after changing the skills.
 
 ## Site content
 

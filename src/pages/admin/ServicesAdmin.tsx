@@ -87,7 +87,7 @@ export default function ServicesAdmin() {
 function ServiceDialog({ service, nextOrder, onClose }: { service: Service | null; nextOrder: number; onClose: () => void }) {
   const save = useSave()
   const [name, setName] = useState(service?.name ?? '')
-  const [label, setLabel] = useState(service?.label ?? 'Discuss your brief')
+  const [label, setLabel] = useState(service?.label ?? '')
   const [description, setDescription] = useState(service?.description ?? '')
   const [icon, setIcon] = useState(service?.icon ?? 'film')
   const [image, setImage] = useState(service?.image ?? '')
@@ -110,7 +110,7 @@ function ServiceDialog({ service, nextOrder, onClose }: { service: Service | nul
           <input id="s-name" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Reels & shorts" />
         </Field>
         <Field label="Label" htmlFor="s-label" hint="Small text above the name in the preview.">
-          <input id="s-label" className="input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Discuss your brief" />
+          <input id="s-label" className="input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Short-form" />
         </Field>
         <Field label="Short description" htmlFor="s-desc" counter={{ value: description.length, max: 160 }}>
           <textarea id="s-desc" className="input min-h-20" value={description} onChange={(e) => setDescription(e.target.value)} />

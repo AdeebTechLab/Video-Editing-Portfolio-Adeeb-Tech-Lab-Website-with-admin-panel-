@@ -114,7 +114,7 @@ function ToolDialog({ tool, nextOrder, onClose }: { tool: Tool | null; nextOrder
     e.preventDefault()
     if (!name.trim()) return setError('Add a name.')
     if (!logo) return setError('Add a logo image.')
-    if (!isHexColor(color)) return setError('Use a colour such as #9b5cff.')
+    if (!isHexColor(color)) return setError('Use a color such as #9b5cff.')
     const item: Tool = { id: tool?.id ?? uid('tool'), name: name.trim(), description: description.trim(), logo, color: normalizeHex(color), showOnSite: show, order: tool?.order ?? nextOrder }
     const ok = save((d) => ({ ...d, tools: tool ? d.tools.map((t) => (t.id === tool.id ? item : t)) : [...d.tools, item] }), tool ? 'Saved.' : 'Tool added.')
     if (ok) onClose()
@@ -132,9 +132,9 @@ function ToolDialog({ tool, nextOrder, onClose }: { tool: Tool | null; nextOrder
         <Field label="Logo" required hint="A square image works best.">
           <RoundImageInput value={logo} onChange={setLogo} label="logo" />
         </Field>
-        <Field label="Accent colour" required htmlFor="t-color" hint="Used for the border around the logo.">
+        <Field label="Accent color" required htmlFor="t-color" hint="Used for the border around the logo.">
           <div className="flex items-center gap-3">
-            <input type="color" className="input h-11 w-14 shrink-0" aria-label="Pick a colour" value={isHexColor(color) && color.length === 7 ? color : '#ff6a00'} onChange={(e) => setColor(e.target.value)} />
+            <input type="color" className="input h-11 w-14 shrink-0" aria-label="Pick a color" value={isHexColor(color) && color.length === 7 ? color : '#ff6a00'} onChange={(e) => setColor(e.target.value)} />
             <input id="t-color" className="input" value={color} onChange={(e) => setColor(e.target.value)} placeholder="#9b5cff" />
           </div>
         </Field>

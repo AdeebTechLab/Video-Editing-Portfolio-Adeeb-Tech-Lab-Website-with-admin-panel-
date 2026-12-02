@@ -126,6 +126,11 @@
   img {
     max-width: 100%;
   }
+  /* Tailwind v4 gives buttons the default arrow cursor; show the hand so clickable things look clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 @layer components {
