@@ -9,6 +9,13 @@ import { SectionHeading } from '../ui'
 type Form = { name: string; phone: string; email: string; service: string; message: string; budget: string }
 const EMPTY: Form = { name: '', phone: '', email: '', service: '', message: '', budget: '' }
 
+/** What happens after a visitor gets in touch, shown under the contact cards. */
+const NEXT_STEPS = [
+  { title: 'Send your brief', text: 'Your idea, footage and deadline.' },
+  { title: 'Get a plan and quote', text: 'Approach, timeline and price.' },
+  { title: 'Edit and review', text: 'We refine it with your feedback.' },
+]
+
 export function ContactSection() {
   const { settings, services } = useContent()
   const wa = useWhatsApp()
@@ -199,7 +206,8 @@ export function ContactSection() {
             </p>
           </form>
 
-          <div className="space-y-4">
+          {/* The last card stretches so this column ends level with the form. */}
+          <div className="flex flex-col gap-4">
             <a href={wa.link()} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-4 p-5 transition-colors hover:border-whatsapp">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
                 <BrandIcon name="whatsapp" className="size-6" />
@@ -247,6 +255,20 @@ export function ContactSection() {
                 </span>
               </a>
             )}
+            <div className="card flex-1 p-5">
+              <h3 className="font-bold text-ink">What happens next</h3>
+              <ol className="mt-3 space-y-3">
+                {NEXT_STEPS.map((step, i) => (
+                  <li key={step.title} className="flex gap-3">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-extrabold text-accent-text">{i + 1}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-ink">{step.title}</span>
+                      <span className="block text-sm text-ink-muted">{step.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>
