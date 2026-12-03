@@ -1,34 +1,67 @@
 import { useState, type FormEvent } from 'react'
-import { Globe, Mail, MapPin } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { useContent } from '../../hooks/useContent'
 import { useWhatsApp } from '../../hooks/useWhatsApp'
-import { safeUrl } from '../../lib/utils'
+import { addressParts, samePhone } from '../../lib/utils'
 import { BrandIcon } from '../icons/BrandIcon'
 import { SectionHeading } from '../ui'
 
-type Form = { name: string; phone: string; email: string; service: string; message: string; budget: string }
-const EMPTY: Form = { name: '', phone: '', email: '', service: '', message: '', budget: '' }
+type Form = { name: string; phone: string; email: string; service: string; message: string }
+type Errors = Partial<Record<keyof Form, string>>
+const EMPTY: Form = { name: '', phone: '', email: '', service: '', message: '' }
+const LABELS: Record<keyof Form, string> = { name: 'Your name', phone: 'Phone or WhatsApp', email: 'Email', service: 'What do you need?', message: 'About your project' }
+const MIN_MESSAGE = 10
 
-/** What happens after a visitor gets in touch, shown under the contact cards. */
-const NEXT_STEPS = [
-  { title: 'Send your brief', text: 'Your idea, footage and deadline.' },
-  { title: 'Get a plan and quote', text: 'Approach, timeline and price.' },
-  { title: 'Edit and review', text: 'We refine it with your feedback.' },
-]
+function check(form: Form): Errors {
+  const e: Errors = {}
+  const name = form.name.trim()
+  const phone = form.phone.trim()
+  const email = form.email.trim()
+  if (!name) e.name = 'Enter your name.'
+  else if (!/^\p{L}[\p{L}\p{M}\s.'’-]*$/u.test(name) || name.replace(/[^\p{L}]/gu, '').length < 2) e.name = 'Enter your name using letters only.'
+  // Each is optional on its own, but we need one of them to reply.
+  if (!phone && !email) e.phone = 'Add a phone number or an email so we can reply.'
+  else if (phone) {
+    const digits = phone.replace(/\D/g, '').length
+    if (!/^\+?[\d\s()-]+$/.test(phone) || digits < 7 || digits > 15) e.phone = 'Enter a full phone number using digits only.'
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Enter a valid email address.'
+  if (form.message.trim().length < MIN_MESSAGE) e.message = `Tell us a little about your project (at least ${MIN_MESSAGE} characters).`
+  return e
+}
+
+function Required() {
+  return (
+    <>
+      <span className="ml-0.5 text-danger" aria-hidden="true">
+        *
+      </span>
+      <span className="sr-only"> (required)</span>
+    </>
+  )
+}
 
 export function ContactSection() {
   const { settings, services } = useContent()
   const wa = useWhatsApp()
   const [form, setForm] = useState<Form>(EMPTY)
-  const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({})
-  const [sent, setSent] = useState<'whatsapp' | 'email' | null>(null)
-  const website = safeUrl(settings.website)
-  const map = safeUrl(settings.mapUrl)
+  const [errors, setErrors] = useState<Errors>({})
+  const [attempted, setAttempted] = useState(false)
+  const [sent, setSent] = useState<{ via: 'whatsapp' | 'email'; link: string } | null>(null)
 
-  const set = (k: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }))
   // Names keep letters (any language), spaces, dots, apostrophes and hyphens; phone numbers keep digits, spaces, + ( ) and -.
-  const setName = (e: { target: { value: string } }) => setForm((f) => ({ ...f, name: e.target.value.replace(/[^\p{L}\p{M}\s.'’-]/gu, '') }))
-  const setPhone = (e: { target: { value: string } }) => setForm((f) => ({ ...f, phone: e.target.value.replace(/[^\d\s+()-]/g, '') }))
+  const clean: Partial<Record<keyof Form, (v: string) => string>> = {
+    name: (v) => v.replace(/[^\p{L}\p{M}\s.'’-]/gu, ''),
+    phone: (v) => v.replace(/[^\d\s+()-]/g, ''),
+  }
+
+  const set = (k: keyof Form) => (e: { target: { value: string } }) => {
+    const value = clean[k]?.(e.target.value) ?? e.target.value
+    const next = { ...form, [k]: value }
+    setForm(next)
+    // After the first send attempt, fix-ups are confirmed as the visitor types.
+    if (attempted) setErrors(check(next))
+  }
 
   const compose = () =>
     [
@@ -37,7 +70,6 @@ export function ContactSection() {
       '',
       form.message.trim(),
       '',
-      form.budget.trim() ? `Budget: ${form.budget.trim()}` : '',
       form.phone.trim() ? `Phone / WhatsApp: ${form.phone.trim()}` : '',
       form.email.trim() ? `Email: ${form.email.trim()}` : '',
     ]
@@ -46,44 +78,50 @@ export function ContactSection() {
       .trim()
 
   const validate = () => {
-    const e: Partial<Record<keyof Form, string>> = {}
-    const name = form.name.trim()
-    const phone = form.phone.trim()
-    const email = form.email.trim()
-    if (!name) e.name = 'Enter your name.'
-    else if (!/^\p{L}[\p{L}\p{M}\s.'’-]*$/u.test(name) || name.replace(/[^\p{L}]/gu, '').length < 2) e.name = 'Enter your name using letters only.'
-    if (!phone && !email) e.phone = 'Add a phone number or an email so we can reply.'
-    else if (phone) {
-      const digits = phone.replace(/\D/g, '').length
-      if (!/^\+?[\d\s()-]+$/.test(phone) || digits < 7 || digits > 15) e.phone = 'Enter a valid phone number using digits only, for example +92 300 1234567.'
-    }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = 'Enter a valid email address.'
-    if (form.message.trim().length < 10) e.message = 'Tell us a little about your video (at least 10 characters).'
+    const e = check(form)
+    setAttempted(true)
     setErrors(e)
-    if (Object.keys(e).length) document.getElementById(`c-${Object.keys(e)[0]}`)?.focus()
-    return Object.keys(e).length === 0
+    const first = Object.keys(e)[0]
+    if (first) document.getElementById(`c-${first}`)?.focus()
+    return !first
   }
 
   const sendWhatsApp = (ev: FormEvent) => {
     ev.preventDefault()
     if (!validate()) return
-    window.open(wa.link(compose()), '_blank', 'noopener,noreferrer')
-    setSent('whatsapp')
+    const link = wa.link(compose())
+    window.open(link, '_blank', 'noopener,noreferrer')
+    setSent({ via: 'whatsapp', link })
   }
 
   const sendEmail = () => {
     if (!validate()) return
     const subject = `Video editing enquiry from ${form.name.trim()}`
-    window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`
-    setSent('email')
+    const link = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`
+    window.location.href = link
+    setSent({ via: 'email', link })
   }
 
+  const reset = () => {
+    setForm({ ...EMPTY })
+    setErrors({})
+    setAttempted(false)
+    setSent(null)
+  }
+
+  const field = (k: keyof Form) => ({
+    id: `c-${k}`,
+    'aria-invalid': !!errors[k] || undefined,
+    'aria-describedby': errors[k] ? `c-${k}-err` : undefined,
+  })
   const err = (k: keyof Form) =>
     errors[k] ? (
-      <p id={`c-${k}-err`} role="alert" className="mt-1.5 text-sm text-danger">
+      <p id={`c-${k}-err`} className="mt-1.5 flex items-start gap-1.5 text-sm text-danger">
+        <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         {errors[k]}
       </p>
     ) : null
+  const errorKeys = Object.keys(errors) as Array<keyof Form>
 
   return (
     <section id="contact" className="scroll-mt-20 pb-16 pt-8 md:pb-20 md:pt-10">
@@ -94,120 +132,120 @@ export function ContactSection() {
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-          <form onSubmit={sendWhatsApp} noValidate className="card space-y-5 p-6 sm:p-8">
-            <div className="grid gap-5 sm:grid-cols-2">
+          {sent ? (
+            <div className="card flex flex-col items-start gap-4 p-6 sm:p-8" role="status" aria-live="polite">
+              <span className="grid size-12 place-items-center rounded-full bg-success-soft text-success">
+                <CheckCircle2 className="size-6" aria-hidden="true" />
+              </span>
               <div>
-                <label htmlFor="c-name" className="field-label">
-                  Your name
-                </label>
-                <input id="c-name" className="input" value={form.name} onChange={setName} autoComplete="name" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
-                {err('name')}
+                <h3 className="text-xl font-bold text-ink">Your message is ready to send</h3>
+                <p className="mt-2 max-w-prose text-ink-muted">
+                  {sent.via === 'whatsapp'
+                    ? 'WhatsApp opened in a new tab with your message filled in. Press send in WhatsApp and we’ll reply as soon as we can.'
+                    : 'Your email app opened with your message filled in. Press send and we’ll reply as soon as we can.'}
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a href={sent.link} target={sent.via === 'whatsapp' ? '_blank' : undefined} rel="noopener noreferrer" className={sent.via === 'whatsapp' ? 'btn btn-whatsapp' : 'btn btn-primary'}>
+                  {sent.via === 'whatsapp' ? <BrandIcon name="whatsapp" className="size-[18px]" /> : <Mail className="size-4" aria-hidden="true" />}
+                  {sent.via === 'whatsapp' ? 'Didn’t open? Open WhatsApp' : 'Didn’t open? Open email'}
+                </a>
+                <button type="button" className="btn btn-outline" onClick={reset}>
+                  Write another message
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={sendWhatsApp} noValidate className="card space-y-5 p-6 sm:p-8">
+              <p className="text-sm text-ink-muted">
+                Fields marked <span className="text-danger">*</span> are required.
+              </p>
+              {attempted && errorKeys.length > 0 && (
+                <div className="flex items-start gap-3 rounded-xl border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-ink" role="alert">
+                  <AlertCircle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
+                  <p>
+                    Please check {errorKeys.length === 1 ? 'this field' : `these ${errorKeys.length} fields`}: {errorKeys.map((k) => LABELS[k]).join(', ')}.
+                  </p>
+                </div>
+              )}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="c-name" className="field-label">
+                    Your name
+                    <Required />
+                  </label>
+                  <input {...field('name')} className="input" value={form.name} onChange={set('name')} autoComplete="name" maxLength={100} required aria-required="true" />
+                  {err('name')}
+                </div>
+                <div>
+                  <label htmlFor="c-phone" className="field-label">
+                    Phone or WhatsApp <span className="font-normal text-ink-faint">(optional)</span>
+                  </label>
+                  <input {...field('phone')} className="input" type="tel" inputMode="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" maxLength={20} />
+                  {err('phone')}
+                </div>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="c-email" className="field-label">
+                    Email <span className="font-normal text-ink-faint">(optional)</span>
+                  </label>
+                  <input {...field('email')} className="input" type="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={150} />
+                  {err('email')}
+                </div>
+                <div>
+                  <label htmlFor="c-service" className="field-label">
+                    What do you need? <span className="font-normal text-ink-faint">(optional)</span>
+                  </label>
+                  <select id="c-service" className={form.service ? 'input' : 'input text-ink-faint'} value={form.service} onChange={set('service')}>
+                    <option value="">Not sure yet</option>
+                    {services.map((s) => (
+                      <option key={s.id} value={s.name}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <div>
-                <label htmlFor="c-phone" className="field-label">
-                  Phone or WhatsApp
+                <label htmlFor="c-message" className="field-label">
+                  About your project
+                  <Required />
                 </label>
-                <input
-                  id="c-phone"
+                <textarea
+                  {...field('message')}
                   className="input"
-                  type="tel"
-                  inputMode="tel"
-                  value={form.phone}
-                  onChange={setPhone}
-                  autoComplete="tel"
-                  maxLength={20}
-                  placeholder="+92 300 1234567"
-                  aria-invalid={!!errors.phone}
-                  aria-describedby={errors.phone ? 'c-phone-err' : 'c-reply-hint'}
+                  rows={5}
+                  maxLength={4000}
+                  value={form.message}
+                  onChange={set('message')}
+                  required
+                  aria-required="true"
+                  placeholder="What kind of video do you need, who is it for, and when do you need it?"
                 />
-                {errors.phone ? (
-                  err('phone')
-                ) : (
-                  <p id="c-reply-hint" className="field-hint">
-                    Add a phone number, an email or both, so we can reply.
+                {err('message') ?? (
+                  <p className="field-hint">
+                    {form.message.trim().length < MIN_MESSAGE ? `At least ${MIN_MESSAGE} characters.` : 'Looks good.'}
                   </p>
                 )}
               </div>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="c-email" className="field-label">
-                  Email
-                </label>
-                <input
-                  id="c-email"
-                  className="input"
-                  type="email"
-                  value={form.email}
-                  onChange={set('email')}
-                  autoComplete="email"
-                  maxLength={150}
-                  placeholder="you@example.com"
-                  aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? 'c-email-err' : errors.phone ? 'c-phone-err' : 'c-reply-hint'}
-                />
-                {err('email')}
-              </div>
-              <div>
-                <label htmlFor="c-service" className="field-label">
-                  What do you need?
-                </label>
-                <select id="c-service" className="input" value={form.service} onChange={set('service')}>
-                  <option value="">Not sure yet</option>
-                  {services.map((s) => (
-                    <option key={s.id} value={s.name}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div>
-              <label htmlFor="c-message" className="field-label">
-                About your video
-              </label>
-              <textarea
-                id="c-message"
-                className="input"
-                rows={5}
-                maxLength={4000}
-                value={form.message}
-                onChange={set('message')}
-                placeholder="Your idea, the footage you have, the platform, intended length and deadline."
-                aria-invalid={!!errors.message}
-                aria-describedby={errors.message ? 'c-message-err' : undefined}
-              />
-              {err('message')}
-            </div>
-            <div>
-              <label htmlFor="c-budget" className="field-label">
-                Estimated budget <span className="font-normal text-ink-faint">(optional)</span>
-              </label>
-              <input id="c-budget" className="input" value={form.budget} onChange={set('budget')} maxLength={100} placeholder="Amount and currency, or let’s discuss" />
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <button type="submit" className="btn btn-whatsapp">
-                <BrandIcon name="whatsapp" className="size-[18px]" />
-                Send on WhatsApp
-              </button>
-              {settings.email && (
-                <button type="button" className="btn btn-outline" onClick={sendEmail}>
-                  <Mail className="size-4" aria-hidden="true" />
-                  Send by email
+              <div className={settings.email ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3'}>
+                <button type="submit" className="btn btn-whatsapp w-full">
+                  <BrandIcon name="whatsapp" className="size-[18px]" />
+                  Send on WhatsApp
                 </button>
-              )}
-            </div>
-            <p className="text-sm text-ink-muted" role="status" aria-live="polite">
-              {sent === 'whatsapp'
-                ? 'WhatsApp opened with your message. Press send in WhatsApp to reach us.'
-                : sent === 'email'
-                  ? 'Your email app opened with your message. Press send to reach us.'
-                  : 'Nothing is stored on this site. Your message goes straight to WhatsApp or your email app. Please don’t send private footage through this form.'}
-            </p>
-          </form>
+                {settings.email && (
+                  <button type="button" className="btn btn-outline w-full" onClick={sendEmail}>
+                    <Mail className="size-4" aria-hidden="true" />
+                    Send by email
+                  </button>
+                )}
+              </div>
+              <p className="text-xs text-ink-faint">Nothing is stored on this website. Your message goes straight to WhatsApp or your email app.</p>
+            </form>
+          )}
 
-          {/* The last card stretches so this column ends level with the form. */}
-          <div className="flex flex-col gap-4">
+          <div className="space-y-4">
             <a href={wa.link()} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-4 p-5 transition-colors hover:border-whatsapp">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-whatsapp text-white">
                 <BrandIcon name="whatsapp" className="size-6" />
@@ -228,47 +266,47 @@ export function ContactSection() {
                 </span>
               </a>
             )}
-            {settings.location && (
-              <a
-                href={map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.location)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card flex items-center gap-4 p-5 transition-colors hover:border-accent"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text">
-                  <MapPin className="size-5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-bold text-ink">{settings.location}</span>
-                  <span className="block text-sm text-ink-muted">Open in Google Maps</span>
-                </span>
-              </a>
+            {settings.offices.map((o) => (
+              <div key={o.city + o.address} className="card p-5">
+                <h3 className="font-bold text-ink">{o.city} office</h3>
+                {o.address && (
+                  <p className="mt-2 flex gap-3 text-sm text-ink-muted">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent-text">
+                      {/* Lines break only at commas, never inside "St No. 2" */}
+                      {addressParts(o.address).map((part, i, all) => (
+                        <span key={i} className="whitespace-nowrap">
+                          {part}
+                          {i < all.length - 1 ? ', ' : ''}
+                          {i < all.length - 1 && <wbr />}
+                        </span>
+                      ))}
+                    </a>
+                  </p>
+                )}
+                {o.phone && (
+                  <p className="mt-2 flex gap-3 text-sm text-ink-muted">
+                    <Phone className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+                    <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`} className="hover:text-accent-text">
+                      {o.phone}
+                    </a>
+                    {samePhone(o.phone, settings.whatsappNumber) && <span className="text-ink-faint">(also WhatsApp)</span>}
+                  </p>
+                )}
+                {settings.hours && (
+                  <p className="mt-2 flex gap-3 text-sm text-ink-muted">
+                    <Clock className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+                    {settings.hours}
+                  </p>
+                )}
+              </div>
+            ))}
+            {settings.hours && settings.offices.length === 0 && (
+              <p className="flex items-center gap-3 px-1 text-sm text-ink-muted">
+                <Clock className="size-4 text-accent-text" aria-hidden="true" />
+                {settings.hours}
+              </p>
             )}
-            {website && (
-              <a href={website} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-4 p-5 transition-colors hover:border-accent">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text">
-                  <Globe className="size-5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-bold text-ink">Official website</span>
-                  <span className="block truncate text-sm text-ink-muted">Explore {settings.companyName}</span>
-                </span>
-              </a>
-            )}
-            <div className="card flex-1 p-5">
-              <h3 className="font-bold text-ink">What happens next</h3>
-              <ol className="mt-3 space-y-3">
-                {NEXT_STEPS.map((step, i) => (
-                  <li key={step.title} className="flex gap-3">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-extrabold text-accent-text">{i + 1}</span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-ink">{step.title}</span>
-                      <span className="block text-sm text-ink-muted">{step.text}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </div>
       </div>

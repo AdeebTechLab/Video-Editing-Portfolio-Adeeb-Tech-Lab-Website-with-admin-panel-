@@ -216,8 +216,20 @@
   }
   .input::placeholder { color: var(--ink-faint); }
   .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
   textarea.input { min-height: 7rem; resize: vertical; line-height: 1.55; }
-  select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-faint) 50%), linear-gradient(135deg, var(--ink-faint) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.25rem; }
+  /* Selects look exactly like the text inputs: same box, plus a chevron matching the site icons */
+  select.input {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-size: 18px 18px;
+    background-repeat: no-repeat;
+  }
+  select.input option { background: var(--surface); color: var(--ink); }
   input[type="color"].input { padding: 0.3rem; cursor: pointer; }
 
   .prose-body p + p { margin-top: 0.9rem; }

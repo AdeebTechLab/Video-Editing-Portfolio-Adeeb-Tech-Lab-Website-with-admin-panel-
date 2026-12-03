@@ -1,7 +1,7 @@
 {
   "app": "adeebtechlab-video",
   "version": 1,
-  "updatedAt": 1796216775229,
+  "updatedAt": 1796288047533,
   "settings": {
     "companyName": "Adeeb Tech Lab",
     "founderName": "Salman Adeeb",
@@ -14,6 +14,19 @@
     "location": "Bahawalpur, Pakistan",
     "mapUrl": "https://maps.app.goo.gl/6anQUP6B2LABJE8j8",
     "website": "https://adeebtechlab.com/",
+    "hours": "Mon to Sat, 10 AM to 10 PM",
+    "offices": [
+      {
+        "city": "Bahawalpur",
+        "address": "Bhatta No. 1 Chowk, Gulberg Road, Abbas Colony St No. 2, Bahawalpur",
+        "phone": "0339 3900444"
+      },
+      {
+        "city": "Islamabad",
+        "address": "Lane F, Ghora Sardar Road, Mehrban Town Block C, Islamabad",
+        "phone": "051 613 2233"
+      }
+    ],
     "socials": [
       {
         "name": "Instagram",

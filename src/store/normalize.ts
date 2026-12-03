@@ -1,5 +1,5 @@
 // Turns any stored or imported data into complete, valid SiteData, filling in anything missing.
-import type { Category, Comparison, Faq, ProcessStep, Service, SiteData, SiteSettings, SocialLink, Tool, Video, VideoType } from '../lib/types'
+import type { Category, Comparison, Faq, Office, ProcessStep, Service, SiteData, SiteSettings, SocialLink, Tool, Video, VideoType } from '../lib/types'
 
 type Obj = Record<string, unknown>
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {})
@@ -68,6 +68,14 @@ export function normalizeTool(v: unknown, i = 0): Tool {
 
 export function normalizeSettings(v: unknown, d: SiteSettings): SiteSettings {
   const o = obj(v)
+  const offices = Array.isArray(o.offices)
+    ? arr(o.offices)
+        .map((x): Office => {
+          const of = obj(x)
+          return { city: str(of.city), address: str(of.address), phone: str(of.phone) }
+        })
+        .filter((of) => of.city || of.address || of.phone)
+    : d.offices
   const socials = Array.isArray(o.socials)
     ? arr(o.socials)
         .map((x): SocialLink => {
@@ -110,6 +118,8 @@ export function normalizeSettings(v: unknown, d: SiteSettings): SiteSettings {
     location: str(o.location, d.location),
     mapUrl: str(o.mapUrl, d.mapUrl),
     website: str(o.website, d.website),
+    hours: str(o.hours, d.hours),
+    offices,
     socials,
     skills: Array.isArray(o.skills) ? strList(o.skills) : d.skills,
     process,
@@ -147,6 +157,8 @@ const EMPTY_SETTINGS: SiteSettings = {
   location: '',
   mapUrl: '',
   website: '',
+  hours: '',
+  offices: [],
   socials: [],
   skills: [],
   process: [],

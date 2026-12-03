@@ -54,7 +54,7 @@ Under **All Projects**, the website shows the first video of each category in th
 
 ## Site content
 
-**Site content** edits the company name, email, WhatsApp number and message, location and Google Maps link, website, logo, the founder's photo, name and role, the social links in the footer, the process steps, the “why us” points, the FAQs and the before & after pictures. Select **Save changes** at the bottom.
+**Site content** edits the company name, email, WhatsApp number and message, location and Google Maps link, website, opening hours, the office cards in the contact section, logo, the founder's photo, name and role, the social links in the footer, the process steps, the “why us” points, the FAQs and the before & after pictures. Select **Save changes** at the bottom.
 
 ## Publish your changes
 

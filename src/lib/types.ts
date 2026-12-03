@@ -71,6 +71,13 @@ export interface SocialLink {
   url: string
 }
 
+/** An office card in the contact section. */
+export interface Office {
+  city: string
+  address: string
+  phone: string
+}
+
 export interface Comparison {
   before: string
   after: string
@@ -90,6 +97,9 @@ export interface SiteSettings {
   location: string
   mapUrl: string
   website: string
+  /** Opening hours shown on each office card, for example “Mon to Sat, 10 AM to 10 PM”. */
+  hours: string
+  offices: Office[]
   socials: SocialLink[]
   skills: string[]
   process: ProcessStep[]

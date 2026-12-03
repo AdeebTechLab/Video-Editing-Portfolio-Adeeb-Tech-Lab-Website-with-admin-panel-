@@ -88,6 +88,10 @@ export default function ContentAdmin() {
       email: form.email.trim(),
       website: safeUrl(form.website) || form.website.trim(),
       mapUrl: safeUrl(form.mapUrl) || form.mapUrl.trim(),
+      hours: form.hours.trim(),
+      offices: form.offices
+        .map((o) => ({ city: o.city.trim(), address: o.address.trim(), phone: o.phone.trim() }))
+        .filter((o) => o.city || o.address || o.phone),
       socials: form.socials.filter((s) => s.url.trim()).map((s) => ({ name: s.name.trim(), url: safeUrl(s.url) || s.url.trim() })),
       process: form.process.filter((p) => p.title.trim()).map((p) => ({ title: p.title.trim(), text: p.text.trim() })),
       values: form.values.map((v) => v.trim()).filter(Boolean),
@@ -142,6 +146,28 @@ export default function ContentAdmin() {
               <input id="g-map" className="input" inputMode="url" value={form.mapUrl} onChange={(e) => set('mapUrl', e.target.value)} placeholder="https://maps.app.goo.gl/…" />
             </Field>
           </div>
+          <Field label="Opening hours" htmlFor="g-hours" hint="Shown on each office card in the contact section.">
+            <input id="g-hours" className="input" value={form.hours} onChange={(e) => set('hours', e.target.value)} placeholder="Mon to Sat, 10 AM to 10 PM" />
+          </Field>
+          <fieldset>
+            <legend className="field-label">Offices</legend>
+            <div className="space-y-3">
+              {form.offices.map((o, i) => (
+                <div key={i} className="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-[140px_1fr_160px_auto]">
+                  <input className="input" aria-label={`Office ${i + 1} city`} placeholder="City" value={o.city} onChange={(e) => set('offices', form.offices.map((x, k) => (k === i ? { ...x, city: e.target.value } : x)))} />
+                  <input className="input" aria-label={`Office ${i + 1} address`} placeholder="Address" value={o.address} onChange={(e) => set('offices', form.offices.map((x, k) => (k === i ? { ...x, address: e.target.value } : x)))} />
+                  <input className="input" aria-label={`Office ${i + 1} phone`} placeholder="Phone" value={o.phone} onChange={(e) => set('offices', form.offices.map((x, k) => (k === i ? { ...x, phone: e.target.value } : x)))} />
+                  <button type="button" className="btn btn-ghost btn-icon text-danger" onClick={() => set('offices', form.offices.filter((_, k) => k !== i))} aria-label={`Remove office ${i + 1}`}>
+                    <Trash className="size-4" />
+                  </button>
+                </div>
+              ))}
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => set('offices', [...form.offices, { city: '', address: '', phone: '' }])}>
+                <Plus className="size-4" aria-hidden="true" />
+                Add office
+              </button>
+            </div>
+          </fieldset>
           <Field label="Logo" hint="Shown in the header and the admin panel.">
             <RoundImageInput value={form.logo} onChange={(v) => set('logo', v)} label="logo" />
           </Field>

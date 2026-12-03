@@ -60,6 +60,20 @@ export function safeUrl(url: string) {
   return ''
 }
 
+/** An address split at its commas, so lines can break between parts but never inside one (like “St No. 2”). */
+export function addressParts(address: string) {
+  return address
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean)
+}
+
+/** True when two phone numbers are the same, ignoring spaces and the +92 / 0 prefix. */
+export function samePhone(a: string, b: string) {
+  const n = (v: string) => v.replace(/\D/g, '').replace(/^(92|0)/, '')
+  return !!a && !!b && n(a) === n(b)
+}
+
 /** Accepts #abc or #aabbcc colours. */
 export function isHexColor(value: string) {
   return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim())
